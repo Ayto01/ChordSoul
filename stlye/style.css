@@ -1,0 +1,129 @@
+@import url("https://fonts.googleapis.com/css2?family=Roboto+Mono:ital,wght@0,100..700;1,100..700&family=Roboto:ital,wght@1,700&family=Science+Gothic:wght@100..900&display=swap");
+
+/* Sayfa */
+body {
+    margin: 0;
+    height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    background-color: #000;
+    color: #fff;
+    font-family: Arial, sans-serif;
+}
+
+main {
+    flex: 1;
+    min-height: 0;
+}
+
+/* ChordSoul başlığı */
+header {
+    padding: clamp(8px, 2dvh, 20px) 12px;
+    text-align: center;
+}
+
+header h1.fx-spotlight {
+    width: fit-content;
+    margin: 0 auto;
+    font: 600 clamp(1.25rem, min(8vw, 12dvh), 4rem) / 1.2 "Science Gothic", sans-serif;
+    letter-spacing: 0.10em;
+
+    background: radial-gradient(
+            ellipse 3.5ch 100% at center,
+            #44c3df 20%,
+            #31528f 55%,
+            #fff 100%
+    ) 100% 0 / 300% 100% no-repeat;
+
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: fx-spotlight 3.4s ease-in-out infinite alternate;
+}
+
+@keyframes fx-spotlight {
+    from {
+        background-position: 100% 0;
+    }
+
+    to {
+        background-position: 0% 0;
+    }
+}
+
+/* 3 × 3 kategori düzeni */
+#Categories {
+    box-sizing: border-box;
+    height: 100%;
+    display: flex;
+    flex-wrap: wrap;
+    padding: 0 5px;
+    background-color: #000;
+}
+
+#Categories > a {
+    box-sizing: border-box;
+    flex: 0 0 calc(100% / 3);
+    height: calc(100% / 3);
+    min-width: 0;
+    padding: 0 40px;
+    border: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background-color: #000;
+    color: #fff;
+    font: 600 clamp(0.75rem, min(4vw, 6dvh), 3rem) / 1.25 "Roboto Mono", monospace;
+    text-align: center;
+    text-decoration: none;
+    overflow-wrap: anywhere;
+}
+
+/* İlk sıra: üst çizgi */
+#Categories > a:nth-child(-n + 3) {
+    border-top: 1px solid white;
+}
+
+/* Orta sıra: üst ve alt çizgi */
+#Categories > a:nth-child(n + 4):nth-child(-n + 6) {
+    border-block: 1px solid white;
+}
+
+/* Orta sıradaki kartların arasındaki çizgiler */
+#Categories > a:nth-child(4),
+#Categories > a:nth-child(5) {
+    border-right: 1px solid white;
+}
+
+/* Üçüncü sıra: alt çizgi */
+#Categories > a:nth-child(n + 7):nth-child(-n + 9) {
+    border-bottom: 1px solid white;
+}
+
+#Categories > a:hover {
+    background-color: #292929;
+}
+
+/* Kategori yazılarının renk animasyonu */
+#Categories .fx-spectrum {
+    letter-spacing: 0.03em;
+}
+
+#Categories .fx-spectrum > span {
+    --i: 0;
+    display: inline-block;
+    color: #ff659d;
+    animation: fx-spectrum 2.4s linear infinite;
+}
+
+@keyframes fx-spectrum {
+    from {
+        filter: hue-rotate(calc(var(--i) * 42deg));
+    }
+
+    to {
+        filter: hue-rotate(calc(360deg + var(--i) * 42deg));
+    }
+}
