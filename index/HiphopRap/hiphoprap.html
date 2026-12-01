@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="../stlye/style.css">
+  <link rel="stylesheet" href="./css/hiphoprap.css">
+  <script src="https://unpkg.com/tone@15.1.22/build/Tone.js" defer></script>
+  <script src="./js/hiphoprap.js" defer></script>
+  <title>Rap / Hip-Hop | ChordSoul</title>
+</head>
+<body class="rap-page">
+<header>
+  <h1 class="fx-spotlight">CHORDSOUL</h1>
+</header>
+
+<main class="rap-main" aria-labelledby="rap-title">
+  <div class="rap-heading">
+    <h2 id="rap-title">Rap / Hip-Hop</h2>
+    <a class="rap-back" href="../index.html">Categories</a>
+  </div>
+
+  <section class="mood-filter" aria-labelledby="rap-mood-title">
+    <div class="mood-filter__heading">
+      <h3 id="rap-mood-title">Mood</h3>
+      <p id="rap-mood-count" role="status"></p>
+    </div>
+    <div class="mood-filter__body">
+      <div id="rap-mood-options" class="mood-filter__options"
+           role="group" aria-labelledby="rap-mood-title"></div>
+      <button id="rap-mood-clear" class="mood-clear" type="button" disabled>
+        Clear
+      </button>
+    </div>
+  </section>
+
+  <p class="rap-status" id="rap-status" role="status"></p>
+  <div class="chord-grid" id="rap-chords"></div>
+  <p id="rap-mood-empty" hidden>No progressions match the selected moods.</p>
+
+  <noscript>Enable JavaScript to see the piano rolls and play the progressions.</noscript>
+</main>
+
+<footer class="rap-credit">
+  Piano samples by Alexander Holm,
+  <a href="https://github.com/Tonejs/audio/blob/master/salamander/README">Salamander Grand Piano</a>
+  (<a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>).
+  Other presets use filtered samples or synthesis.
+</footer>
+
+<template id="rap-card-template">
+  <article class="chord-card">
+    <div class="chord-card__heading">
+      <div class="chord-card__meta">
+        <h3 class="chord-card__name"></h3>
+        <p class="chord-card__key"></p>
+        <ul class="chord-card__moods" aria-label="Moods"></ul>
+      </div>
+
+      <div class="chord-card__controls">
+        <button class="chord-card__play" type="button">
+          <span class="play-icon" aria-hidden="true"></span>
+          <span class="play-label">Play</span>
+        </button>
+
+        <label class="tempo-control">
+          <span class="control-label"><span class="tempo-value">120</span> BPM</span>
+          <input class="tempo-input" type="range" min="10" max="522" step="1" value="120">
+        </label>
+
+        <label class="sound-field">
+          <span class="control-label">Instrument</span>
+          <select class="instrument-input"></select>
+        </label>
+
+        <label class="volume-control">
+          <span class="control-label">Volume <span class="volume-value">50%</span></span>
+          <input class="volume-input" type="range" min="0" max="100" step="1" value="50">
+        </label>
+      </div>
+    </div>
+
+    <div class="chord-actions">
+      <label class="action-field">
+        <span class="control-label">Playing Style</span>
+        <select class="style-input"></select>
+      </label>
+
+      <div hidden>
+        <button class="action-button bass-toggle" type="button" aria-pressed="false">
+          Auto Bass
+        </button>
+      </div>
+
+      <button class="action-button loop-toggle" type="button" aria-pressed="false">
+        Loop
+      </button>
+
+      <div class="reverb-control">
+        <button class="action-button reverb-toggle" type="button" aria-pressed="true">
+          Reverb
+        </button>
+
+        <label class="action-field">
+          <span class="control-label">Level <span class="reverb-value">50%</span></span>
+          <input class="reverb-input" type="range" min="0" max="100" value="50">
+        </label>
+
+        <label class="action-field">
+          <span class="control-label">Transpose <span class="transpose-value">0 st</span></span>
+          <input class="transpose-input" type="range" min="-12" max="12" value="0">
+        </label>
+      </div>
+    </div>
+
+    <div class="roll-scroll" tabindex="0" role="region">
+      <div class="piano-roll" aria-hidden="true"></div>
+    </div>
+    <p class="chord-card__notes"></p>
+
+    <fieldset class="drum-controls" hidden>
+      <legend>Drums</legend>
+      <div class="drum-controls__body">
+        <div class="drum-switches">
+          <button class="drum-toggle" type="button" data-drum="kick" aria-pressed="false">Kick</button>
+          <button class="drum-toggle" type="button" data-drum="clap" aria-pressed="false">Clap</button>
+          <button class="drum-toggle" type="button" data-drum="snare" aria-pressed="false">Snare</button>
+          <button class="drum-toggle" type="button" data-drum="open-hat" aria-pressed="false">Open Hi-Hat</button>
+          <button class="drum-toggle" type="button" data-drum="closed-hat" aria-pressed="false">Closed Hi-Hat</button>
+          <button class="drum-toggle" type="button" data-drum="shaker" aria-pressed="false">Shaker</button>
+        </div>
+
+        <label class="shaker-control">
+          <span class="control-label">Shaker hits per bar</span>
+          <select class="shaker-density">
+            <option value="8" selected>8 hits</option>
+            <option value="16">16 hits</option>
+          </select>
+        </label>
+
+        <label class="action-field">
+          <span class="control-label">Drum Pattern</span>
+          <select class="pattern-input">
+            <option value="classic">Classic</option>
+            <option value="genre">Genre Pattern</option>
+          </select>
+        </label>
+      </div>
+    </fieldset>
+
+    <details class="progression-tools" hidden>
+      <summary>Progression Tools</summary>
+      <div class="progression-tools__body">
+        <label class="action-field">
+          <span class="control-label">Random Key</span>
+          <select class="key-input"></select>
+        </label>
+
+        <button class="action-button shuffle-button" type="button">Random Progression</button>
+        <button class="action-button midi-button" type="button">Download MIDI</button>
+        <button class="action-button preset-button" type="button">Apply Genre Preset</button>
+      </div>
+    </details>
+  </article>
+</template>
+</body>
+</html>
